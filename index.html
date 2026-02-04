@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>DEPOT SME AGADIR</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Dependencies (UMD for Stability on GitHub Pages) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              agency: { 950: '#020617', 900: '#0a0a0a', 800: '#111827', accent: '#00f0ff', secondary: '#0aff0a', danger: '#ff003c' }
+            },
+            fontFamily: { mono: ['"JetBrains Mono"', 'monospace'], tech: ['"Share Tech Mono"', 'monospace'] },
+            backgroundImage: { 'grid-pattern': "linear-gradient(to right, #1f2937 1px, transparent 1px), linear-gradient(to bottom, #1f2937 1px, transparent 1px)" }
+          }
+        }
+      }
+    </script>
+    
+    <!-- React & Lucide Globals -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google APIs -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js"></script>
+  </head>
+  <body class="bg-agency-950 text-gray-300 font-mono antialiased overflow-x-hidden">
+    <div class="scanline"></div>
+    
+    <div id="loading-screen" style="position:fixed; inset:0; background:#020617; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#00f0ff;">
+        <div style="font-family: 'Share Tech Mono'; font-size: 24px; margin-bottom: 20px; letter-spacing: 2px;">INITIALIZING SECURITY PROTOCOLS...</div>
+        <div style="width: 200px; height: 2px; background: #111827; overflow: hidden;">
+            <div style="width: 100%; height: 100%; background: #00f0ff; animation: progress 2s infinite linear; transform-origin: 0% 50%;"></div>
+        </div>
+        <style>@keyframes progress { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }</style>
+    </div>
+
+    <div id="root"></div>
+    
+    <script type="text/babel" src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "depot-sme-agadir",
+  "version": "2.0.0",
+  "description": "PWA Ready - Secure Worker Management",
+  "main": "index.html",
+  "scripts": { "start": "serve" }
+}
